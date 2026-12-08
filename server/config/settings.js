@@ -3,7 +3,7 @@
 
 // The admin is the customer with this email. Register with this email first and that account becomes the admin.
 // Change it to your own email, or start the server with ADMIN_EMAIL=you@example.com
-const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "limbumahima842@gmail.com").toLowerCase();
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "limbumahima854@gmail.com").toLowerCase();
 
 // How long a login lasts: 8 hours.
 const SESSION_MS = 8 * 60 * 60 * 1000;
