@@ -5,15 +5,17 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API } from '../utils/helpers';
 import { AuthShell, PasswordField } from '../components/AuthShell';
+import { CodeStep } from '../components/CodeStep';
 import { useUser } from '../context/UserContext';
 
-// The Login page. It only shows the form for now: there is no login on the server yet.
+// The Login page, in two steps: 1) email + password, 2) the 6-digit code that was sent to the email.
 export function LoginPage() {
   const { signIn } = useUser();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [pending, setPending] = useState(null); // set when the server has sent a code: { email, devMode, ... }
   const submit = async (e) => {
     e.preventDefault();
     setError('');
@@ -25,12 +27,24 @@ export function LoginPage() {
       });
       const data = await r.json();
       if (!r.ok) return setError(data.error || 'Login failed');
-      signIn(data);
-      navigate('/');
+      setPending(data); // the password was right: now ask for the code
     } catch {
       setError('Cannot reach the server. Is it running on port 5000?');
     }
   };
+  if (pending) {
+    return (
+      <AuthShell title="Check your email" subtitle="One more step to log in.">
+        <CodeStep
+          email={pending.email}
+          purpose="login"
+          devMode={pending.devMode}
+          onDone={(data) => { signIn(data); navigate('/'); }}
+          onBack={() => setPending(null)}
+        />
+      </AuthShell>
+    );
+  }
   return (
     <AuthShell title="Welcome back" subtitle="Log in to Book Nook.">
       <form className="auth-form" onSubmit={submit}>

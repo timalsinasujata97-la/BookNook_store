@@ -2352,3 +2352,43 @@ footer small {
 .price:focus-visible .p-amt {
     display: inline;
 }
+/* ===== Email code step (login, register, admin login) ===== */
+.code-input {
+    text-align: center;
+    letter-spacing: 0.5em;
+    font: 400 28px var(--type, monospace) !important;
+    padding-left: 0.5em !important;
+}
+.code-input::placeholder {
+    letter-spacing: 0.5em;
+    color: rgba(86, 102, 106, 0.4);
+}
+.code-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green, #24473d);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.code-link:hover:not(:disabled) {
+    color: var(--stamp, #b23a2e);
+}
+.code-link:disabled {
+    color: var(--muted, #56666a);
+    text-decoration: none;
+    cursor: default;
+}
+.code-step .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.code-step strong {
+    word-break: break-all;
+}
+.idx-form .code-input {
+    font-size: 26px !important;
+    border-bottom: 2px solid var(--ink);
+}

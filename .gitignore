@@ -1,3 +1,6 @@
 node_modules/
 dist/
 .env
+
+# mail password for the verification emails
+server/config/mail.local.json

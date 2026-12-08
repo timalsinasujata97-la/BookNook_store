@@ -5,15 +5,17 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { API } from '../utils/helpers';
 import { useUser } from '../context/UserContext';
+import { CodeStep } from '../components/CodeStep';
 
 // The admin login. It looks like a library index card: ruled lines, a red margin, a punched hole and a stamp.
-// It uses the same login as customers: if the account is the admin, the page changes into the shelf manager.
+// It uses the same login as customers, including the email code: if the account is the admin, the page changes into the shelf manager.
 export function AdminLogin({ user }) {
   const { signIn, signOut } = useUser();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
+  const [pending, setPending] = useState(null); // set when the server has sent a code
 
   const submit = async (e) => {
     e.preventDefault();
@@ -26,7 +28,7 @@ export function AdminLogin({ user }) {
       });
       const data = await r.json();
       if (!r.ok) return setError(data.error || 'Login failed');
-      signIn(data);
+      setPending(data); // password right: now ask for the code
     } catch {
       setError('Cannot reach the server. Is it running on port 5000?');
     }
@@ -46,6 +48,16 @@ export function AdminLogin({ user }) {
             <button className="btn btn-ink idx-submit" type="button" onClick={signOut}>Log out</button>
             <p className="idx-foot"><Link to="/">Back to the shop</Link></p>
           </div>
+        ) : pending ? (
+          // Step 2: the code that was emailed to the admin.
+          <CodeStep
+            look="idx"
+            email={pending.email}
+            purpose="login"
+            devMode={pending.devMode}
+            onDone={signIn}
+            onBack={() => setPending(null)}
+          />
         ) : (
           <form className="idx-form" onSubmit={submit}>
             <p className="idx-sub">Log in to continue.</p>
