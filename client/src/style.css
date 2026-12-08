@@ -1,0 +1,2354 @@
+/* =========================================================
+   Book Nook: the library card catalog.
+   Walnut drawers, manila index cards, typewriter type and a red due-date stamp.
+   Fonts are loaded by the @import line below, so index.html does not need them.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Special+Elite&family=Noto+Serif+KR:wght@400;600;700&display=swap');
+
+/* Colours, fonts and spacing used all over the site. Change a value here and every place that uses it updates. */
+:root {
+    /* the catalog */
+    --green: #24473d;       /* library-lamp green: walls and headings bars */
+    --green-deep: #173229;
+    --walnut: #2a1c15;      /* the cabinet wood */
+    --oak: #6a4228;
+    --oak-light: #8d5c37;
+    --card: #f5ecd1;        /* manila index card */
+    --paper: #fbf6e6;       /* page paper */
+    --ink: #1b2a33;         /* typewriter ribbon */
+    --stamp: #b23a2e;       /* due-date stamp red */
+    --brass: #c9a24a;       /* drawer pulls and label holders */
+    --brass-light: #e6c877;
+    --sage: #b9d0c1;
+    --muted: #56666a;
+    --rule: rgba(46, 98, 140, 0.28);  /* the blue ruled lines on a card */
+
+    /* old colour names used by the Cart, Login and Admin pages, now pointing at the new palette */
+    --cobalt: var(--green);
+    --butter: var(--card);
+    --pink: var(--brass-light);
+    --peri: var(--sage);
+    --chalk: var(--paper);
+
+    /* fonts: --display for big headings, --type for labels and numbers (a typewriter), --serif for reading text */
+    --display: 'Fraunces', 'Noto Serif KR', Georgia, serif;
+    --type: 'Special Elite', 'Courier New', 'Noto Serif KR', monospace;
+    --serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+    --sans: var(--display);
+
+    /* space at the left and right of the page, and the widest the content may be */
+    --gutter: clamp(20px, 5vw, 72px);
+    --max: 1200px;
+    --edge: max(var(--gutter), calc((100vw - var(--max)) / 2));
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+section[id] {
+    scroll-margin-top: 84px;
+}
+
+img {
+    max-width: 100%;
+}
+
+button {
+    font-family: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--stamp);
+    outline-offset: 3px;
+}
+
+.topbar :focus-visible,
+.hero :focus-visible,
+.books-section :focus-visible,
+footer :focus-visible {
+    outline-color: var(--brass-light);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    font: 400 17px var(--type);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Brass button: a drawer pull. */
+.btn-butter {
+    background: var(--brass);
+    border-color: var(--walnut);
+    color: var(--walnut);
+    box-shadow: 3px 3px 0 var(--walnut);
+}
+.btn-butter:hover {
+    background: var(--brass-light);
+}
+
+/* Outline button on the dark green hero. */
+.btn-line {
+    border-color: var(--card);
+    color: var(--card);
+}
+.btn-line:hover {
+    background: var(--card);
+    color: var(--green-deep);
+}
+
+/* Dark ink button. */
+.btn-ink {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+.btn-ink:hover {
+    background: var(--green);
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Top bar: the cabinet's front rail ---------- */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px var(--edge);
+    background: linear-gradient(var(--oak), var(--walnut));
+    border-bottom: 3px solid var(--brass);
+    color: var(--card);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* The 책방 mark sits in a brass label holder. */
+.brand-mark {
+    padding: 4px 8px;
+    border: 2px solid var(--brass);
+    border-radius: 3px;
+    background: var(--card);
+    font: 900 22px/1 'Noto Serif KR', serif;
+    color: var(--green-deep);
+}
+
+.brand-text {
+    font: 700 21px/1.05 var(--display);
+    letter-spacing: -0.01em;
+}
+.brand-text small {
+    display: block;
+    margin-top: 2px;
+    font: 400 13px var(--type);
+    color: var(--brass-light);
+    letter-spacing: 0.02em;
+}
+
+.topbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Each menu item is a little label card in a holder. */
+.topbar nav a {
+    padding: 5px 13px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: var(--card);
+    font: 400 16px var(--type);
+    text-decoration: none;
+}
+.topbar nav a:hover {
+    border-color: var(--brass);
+    background: var(--card);
+    color: var(--walnut);
+}
+
+.cart-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border: 2px solid var(--brass);
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--walnut);
+    font: 400 16px var(--type);
+    cursor: pointer;
+}
+.cart-button:hover {
+    background: var(--brass-light);
+}
+/* The number is a small red stamp. */
+.cart-button span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 50%;
+    background: var(--stamp);
+    color: var(--paper);
+    font: 400 14px var(--type);
+}
+
+.icon {
+    flex: none;
+}
+
+/* ---------- Hero: a drawer of index cards ---------- */
+
+.hero {
+    position: relative;
+    padding-top: clamp(36px, 6vw, 72px);
+    background-color: var(--green);
+    /* faint ruled paper */
+    background-image: repeating-linear-gradient(transparent 0, transparent 47px, rgba(245, 236, 209, 0.07) 47px, rgba(245, 236, 209, 0.07) 48px);
+    color: var(--card);
+}
+
+.hero-inner {
+    max-width: calc(var(--max) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.hero h1 {
+    margin: 0;
+    font: 900 clamp(48px, 9vw, 128px)/0.92 var(--display);
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144;
+}
+.hero h1 span {
+    display: block;
+}
+.hero h1 .line-b {
+    color: var(--brass-light);
+    font-style: italic;
+    font-weight: 700;
+}
+
+.hero-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: end;
+    gap: clamp(24px, 4vw, 64px);
+    margin-top: clamp(24px, 4vw, 48px);
+}
+
+.hero-copy {
+    padding-bottom: 44px;
+}
+.lede {
+    margin: 0 0 24px;
+    max-width: 30ch;
+    font: 400 19px/1.6 var(--type);
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.shelf-hint {
+    margin: 20px 0 0;
+    font: italic 17px var(--serif);
+    color: var(--brass-light);
+}
+
+/* The cards stand in a row inside the drawer. */
+.spines {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 5px;
+    padding: 36px 0 0;
+    overflow-x: auto;
+}
+
+/* One index card, seen from the front: a coloured tab on top, the title typed below it. */
+.spine {
+    position: relative;
+    flex: 0 0 auto;
+    width: var(--w);
+    height: var(--h);
+    padding: 44px 0 16px;
+    border: 1px solid rgba(27, 42, 51, 0.55);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(transparent 0, transparent 21px, var(--rule) 21px, var(--rule) 22px);
+    color: var(--ink);
+    font: 400 17px var(--type);
+    writing-mode: vertical-rl;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--i) * 70ms);
+}
+.spine span {
+    display: block;
+    max-height: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+/* The coloured tab on top of the card. */
+.spine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    border-bottom: 1px solid rgba(27, 42, 51, 0.55);
+    border-radius: 3px 3px 0 0;
+    background: var(--bg);
+}
+.spine:hover {
+    transform: translateY(-14px);
+}
+@keyframes rise {
+    from {
+        transform: translateY(110%);
+    }
+}
+
+/* The front of the drawer the cards stand in: wood, a brass label holder and a brass pull. */
+.shelf-board {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 70px;
+    background: linear-gradient(var(--oak-light), var(--oak) 40%, var(--walnut));
+    border-top: 4px solid var(--walnut);
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12);
+}
+.drawer-label {
+    display: block;
+    padding: 4px 18px;
+    border: 3px solid var(--brass);
+    border-radius: 3px;
+    background: var(--card);
+    box-shadow: 0 2px 0 var(--walnut);
+    font: 400 17px var(--type);
+    color: var(--walnut);
+}
+.drawer-pull {
+    position: absolute;
+    right: 12%;
+    top: 50%;
+    width: 64px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 7px;
+    background: linear-gradient(var(--brass-light), var(--brass) 60%, #8d6d24);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Our story: a typed catalog entry ---------- */
+
+.story {
+    padding: clamp(56px, 8vw, 112px) var(--edge);
+    background-color: var(--paper);
+}
+
+.story-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 88px);
+    max-width: var(--max);
+    margin: 0 auto;
+}
+
+/* The photo is pinned to a card with a paper clip. */
+.story-photo {
+    position: relative;
+    margin: 0;
+    padding: 14px 14px 18px;
+    border: 1px solid rgba(27, 42, 51, 0.4);
+    background: #fff;
+    box-shadow: 6px 8px 0 rgba(42, 28, 21, 0.22);
+    transform: rotate(-1.6deg);
+}
+.story-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.story-photo::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 38px;
+    width: 22px;
+    height: 54px;
+    border: 3px solid #8e9aa0;
+    border-radius: 12px;
+    border-bottom-color: transparent;
+}
+.photo-sticker {
+    position: absolute;
+    right: -22px;
+    bottom: -22px;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border: 3px double var(--stamp);
+    border-radius: 50%;
+    background: rgba(251, 246, 230, 0.92);
+    color: var(--stamp);
+    font: 400 17px/1.15 var(--type);
+    text-align: center;
+    transform: rotate(10deg);
+}
+
+/* The text sits on a ruled card with a red margin line. */
+.story-copy {
+    padding: 28px 28px 28px 64px;
+    border: 2px solid var(--ink);
+    background-color: var(--card);
+    background-image:
+        linear-gradient(90deg, transparent 44px, #d0645a 44px, #d0645a 46px, transparent 46px),
+        repeating-linear-gradient(transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+    box-shadow: 8px 8px 0 var(--green);
+}
+.story h2 {
+    margin: 0 0 20px;
+    font: 900 clamp(30px, 4vw, 48px)/1.05 var(--display);
+    letter-spacing: -0.02em;
+}
+.story p {
+    margin: 0 0 16px;
+    font-size: 19px;
+    line-height: 32px;
+}
+.story ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.story li {
+    font: 400 16px/32px var(--type);
+}
+.story li::before {
+    content: "– ";
+    color: var(--stamp);
+}
+
+/* ---------- Books: the inside of the drawer ---------- */
+
+.books-section {
+    padding: clamp(56px, 8vw, 112px) var(--edge);
+    background-color: var(--walnut);
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 120px);
+    background-size: 120px 100%;
+    color: var(--card);
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: var(--max);
+    margin: 0 auto clamp(32px, 5vw, 56px);
+}
+.section-head h2 {
+    margin: 0;
+    font: 900 clamp(40px, 6vw, 80px)/0.95 var(--display);
+    letter-spacing: -0.03em;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.tools input,
+.tools select {
+    padding: 10px 14px;
+    border: 2px solid var(--brass);
+    border-radius: 3px;
+    background: var(--card);
+    color: var(--ink);
+    font: 400 16px var(--type);
+}
+.tools input {
+    min-width: 300px;
+}
+.tools input::placeholder {
+    color: var(--muted);
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 26px;
+    max-width: var(--max);
+    margin: 0 auto;
+}
+.book-grid > .empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    font: 400 19px/1.6 var(--type);
+    color: var(--card);
+}
+
+/* One book is one index card: red top rule, blue ruled lines, a punched hole at the bottom. */
+.book-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 16px 52px;
+    border: 1px solid rgba(27, 42, 51, 0.5);
+    border-radius: 3px;
+    background-color: var(--card);
+    background-image:
+        linear-gradient(transparent 0, transparent 30px, #d0645a 30px, #d0645a 32px, transparent 32px),
+        repeating-linear-gradient(transparent 0, transparent 27px, var(--rule) 27px, var(--rule) 28px);
+    background-position: 0 0, 0 40px;
+    color: var(--ink);
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.book-card:nth-child(odd) {
+    transform: rotate(-0.8deg);
+}
+.book-card:nth-child(even) {
+    transform: rotate(0.9deg);
+}
+.book-card:hover {
+    transform: translateY(-6px) rotate(0deg);
+    box-shadow: 6px 10px 0 rgba(0, 0, 0, 0.35);
+}
+/* The punched hole. */
+.book-card::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    border-radius: 50%;
+    background: var(--walnut);
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.6);
+}
+.book-card.is-picked {
+    animation: pick 0.9s ease;
+}
+@keyframes pick {
+    35% {
+        transform: translateY(-18px) rotate(-3deg);
+    }
+}
+
+.cover-wrap {
+    position: relative;
+    margin-top: 14px;
+    aspect-ratio: 3 / 4;
+    background: var(--sage);
+    border: 1px solid rgba(27, 42, 51, 0.5);
+}
+.cover-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The price is a red rubber stamp on the corner of the cover. */
+.price {
+    position: absolute;
+    bottom: -18px;
+    right: -14px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    padding: 0;
+    border: 3px double var(--stamp);
+    border-radius: 50%;
+    background: rgba(251, 246, 230, 0.94);
+    color: var(--stamp);
+    font: 400 14px/1.1 var(--type);
+    text-align: center;
+    transform: rotate(-9deg);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.price .p-buy {
+    display: none;
+}
+.price:hover,
+.price:focus-visible {
+    background: var(--stamp);
+    color: var(--paper);
+    transform: rotate(-3deg) scale(1.06);
+}
+.price:hover .p-amt,
+.price:focus-visible .p-amt {
+    display: none;
+}
+.price:hover .p-buy,
+.price:focus-visible .p-buy {
+    display: block;
+    font-size: 17px;
+}
+
+.book-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 26px;
+}
+.book-category {
+    padding: 1px 8px;
+    border: 1px solid var(--green);
+    border-radius: 2px;
+    color: var(--green);
+    font: 400 14px var(--type);
+}
+.book-info h3 {
+    margin: 8px 0 2px;
+    font: 700 21px/1.2 var(--display);
+    letter-spacing: -0.01em;
+}
+.author {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 17px;
+}
+.add-btn {
+    margin-top: 12px;
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 400 15px var(--type);
+    cursor: pointer;
+}
+.add-btn:hover {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+/* ---------- Quote: a typed card ---------- */
+
+.quote {
+    padding: clamp(56px, 8vw, 104px) var(--edge);
+    background-color: var(--green);
+    background-image: repeating-linear-gradient(transparent 0, transparent 47px, rgba(245, 236, 209, 0.07) 47px, rgba(245, 236, 209, 0.07) 48px);
+    color: var(--card);
+}
+.quote-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px clamp(24px, 5vw, 64px);
+    border: 2px solid var(--ink);
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(transparent 0, transparent 41px, var(--rule) 41px, var(--rule) 42px);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 8px 8px 0 var(--walnut);
+    transform: rotate(-0.8deg);
+}
+.quote p {
+    margin: 0 0 12px;
+    font: italic 700 clamp(24px, 3.4vw, 38px)/42px var(--display);
+}
+.quote small {
+    font: 400 17px var(--type);
+    color: var(--stamp);
+}
+
+/* ---------- Visit: a due-date slip ---------- */
+
+.visit {
+    padding: clamp(56px, 8vw, 112px) var(--edge);
+    background: var(--paper);
+}
+.visit-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 88px);
+    max-width: var(--max);
+    margin: 0 auto;
+}
+.visit h2 {
+    margin: 0 0 16px;
+    font: 900 clamp(34px, 5vw, 64px)/1 var(--display);
+    letter-spacing: -0.03em;
+}
+.visit-copy p {
+    max-width: 34ch;
+    margin: 0;
+    font-size: 21px;
+}
+
+.slip {
+    position: relative;
+    padding: 28px 28px 32px;
+    border: 2px solid var(--ink);
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(transparent 0, transparent 35px, var(--rule) 35px, var(--rule) 36px);
+    background-position: 0 14px;
+    box-shadow: 8px 8px 0 var(--green);
+    transform: rotate(1.2deg);
+}
+.slip h3 {
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 3px double var(--ink);
+    font: 900 28px/1 var(--display);
+}
+.slip dl {
+    margin: 0 0 22px;
+}
+.slip dl > div {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 4px 0;
+}
+.slip dt {
+    flex: 0 0 84px;
+    font: 400 16px var(--type);
+    color: var(--stamp);
+}
+.slip dd {
+    margin: 0;
+    font: italic 20px var(--serif);
+}
+/* A red due-date stamp on the slip. */
+.slip::after {
+    content: "Open daily";
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    padding: 2px 10px;
+    border: 3px double var(--stamp);
+    border-radius: 6px;
+    color: var(--stamp);
+    font: 400 16px var(--type);
+    transform: rotate(7deg);
+    opacity: 0.9;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 36px var(--edge);
+    background: linear-gradient(var(--oak), var(--walnut) 40%);
+    border-top: 3px solid var(--brass);
+    color: var(--card);
+    font: 400 16px var(--type);
+}
+footer small {
+    font: 400 14px var(--type);
+    color: var(--brass-light);
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    z-index: 60;
+    max-width: calc(100vw - 40px);
+    padding: 12px 20px;
+    border: 2px solid var(--brass);
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--card);
+    font: 400 16px var(--type);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity 0.25s, transform 0.25s;
+}
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- Cart panel ---------- */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(23, 50, 41, 0.6);
+}
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 41;
+    display: flex;
+    flex-direction: column;
+    width: min(440px, 100vw);
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+    color: var(--ink);
+    border-left: 3px solid var(--ink);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 0.3s ease, visibility 0s 0.3s;
+}
+.cart-drawer.open {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.3s ease;
+}
+.cart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    background: var(--green);
+    border-bottom: 3px solid var(--brass);
+    color: var(--card);
+}
+.cart-head h2 {
+    margin: 0;
+    font: 900 28px/1 var(--display);
+}
+.cart-close,
+.buy-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0 0 3px;
+    border: 2px solid var(--brass);
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--ink);
+    font: 400 24px/1 var(--type);
+    cursor: pointer;
+}
+.cart-close:hover,
+.buy-close:hover {
+    background: var(--brass-light);
+}
+.cart-body {
+    flex: 1;
+    padding: 6px 22px;
+    overflow-y: auto;
+}
+.cart-empty {
+    margin: 22px 0;
+    font: 400 17px/1.6 var(--type);
+}
+.cart-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cart-item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 2px dashed rgba(27, 42, 51, 0.5);
+}
+.cart-item img {
+    display: block;
+    width: 64px;
+    height: 86px;
+    object-fit: cover;
+    border: 1px solid rgba(27, 42, 51, 0.5);
+    background: var(--sage);
+}
+.cart-item h3 {
+    margin: 0;
+    font: 700 17px/1.2 var(--display);
+}
+.cart-item .author {
+    font-size: 15px;
+}
+.cart-item-price {
+    margin-top: 8px;
+    font: 400 17px var(--type);
+    color: var(--stamp);
+}
+.cart-item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+.qty {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--paper);
+}
+.qty button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 400 20px/1 var(--type);
+    cursor: pointer;
+}
+.qty button:hover {
+    background: var(--brass-light);
+}
+.qty span {
+    min-width: 26px;
+    font: 400 16px var(--type);
+    text-align: center;
+}
+.cart-remove {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 400 15px var(--type);
+    text-decoration: underline;
+    cursor: pointer;
+}
+.cart-remove:hover {
+    color: var(--stamp);
+}
+.cart-foot {
+    display: grid;
+    gap: 10px;
+    padding: 18px 22px 24px;
+    background: var(--paper);
+    border-top: 3px double var(--ink);
+}
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font: 400 18px var(--type);
+}
+.cart-total strong {
+    font: 900 28px var(--display);
+}
+.cart-foot .btn {
+    display: block;
+    text-align: center;
+}
+
+/* ---------- Buy pop-up ---------- */
+
+.buy-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 42;
+    background: rgba(23, 50, 41, 0.6);
+}
+.buy-pop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 43;
+    display: none;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 26px;
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 28px;
+    overflow-y: auto;
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    box-shadow: 8px 8px 0 var(--green);
+    transform: translate(-50%, -50%);
+}
+.buy-pop.open {
+    display: grid;
+    animation: buy-pop-in 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+@keyframes buy-pop-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.88);
+    }
+}
+.buy-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+.buy-cover img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 1px solid rgba(27, 42, 51, 0.5);
+    background: var(--sage);
+}
+.buy-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+.buy-info h3 {
+    margin: 8px 0 2px;
+    font: 900 26px/1.1 var(--display);
+}
+.buy-unit {
+    margin-top: 10px;
+    font: 400 17px var(--type);
+    color: var(--stamp);
+}
+.buy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin: 16px 0;
+}
+.buy-total span {
+    margin-right: 8px;
+    font: 400 15px var(--type);
+}
+.buy-total strong {
+    font: 900 26px var(--display);
+}
+.buy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.buy-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- Search suggestions ---------- */
+
+.search-wrap {
+    position: relative;
+}
+.search-wrap input {
+    width: 100%;
+}
+.suggest {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 30;
+    width: max(100%, 340px);
+    max-height: min(70vh, 480px);
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    color: var(--ink);
+    box-shadow: 6px 6px 0 var(--green);
+}
+.suggest li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.suggest li:hover,
+.suggest li.active {
+    background: var(--brass-light);
+}
+.suggest img {
+    display: block;
+    width: 44px;
+    height: 58px;
+    object-fit: cover;
+    border: 1px solid rgba(27, 42, 51, 0.5);
+    background: var(--sage);
+}
+.suggest-text {
+    display: grid;
+    min-width: 0;
+    font: 400 15px var(--serif);
+    color: var(--muted);
+}
+.suggest-text strong {
+    overflow: hidden;
+    color: var(--ink);
+    font: 700 16px/1.25 var(--display);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.suggest mark {
+    background: var(--brass);
+    color: var(--ink);
+}
+.suggest-price {
+    font: 400 15px var(--type);
+    color: var(--stamp);
+}
+.suggest li.suggest-head {
+    display: block;
+    padding: 10px 10px 4px;
+    color: var(--green);
+    font: 400 15px var(--type);
+    cursor: default;
+}
+.suggest li.suggest-note {
+    display: block;
+    padding: 8px 10px 12px;
+    color: var(--muted);
+    font: 400 15px var(--type);
+    cursor: default;
+}
+.suggest li.suggest-head:hover,
+.suggest li.suggest-note:hover {
+    background: transparent;
+}
+.suggest-ph {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 58px;
+    padding: 2px;
+    border: 1px solid rgba(27, 42, 51, 0.5);
+    background: var(--sage);
+    color: var(--ink);
+    font: 400 10px/1.1 var(--type);
+    text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-stage,
+    .story-inner,
+    .visit-inner {
+        grid-template-columns: 1fr;
+    }
+    .hero-copy {
+        padding-bottom: 8px;
+    }
+    .spines {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 680px) {
+    .brand-text small {
+        display: none;
+    }
+    .topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .topbar nav {
+        order: 3;
+        width: 100%;
+    }
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+    .book-card:nth-child(odd),
+    .book-card:nth-child(even) {
+        transform: none;
+    }
+    .tools,
+    .tools input,
+    .search-wrap {
+        width: 100%;
+    }
+    .suggest {
+        width: 100%;
+    }
+    .buy-pop {
+        grid-template-columns: 1fr;
+    }
+    .buy-cover {
+        max-width: 150px;
+    }
+    .photo-sticker {
+        right: -8px;
+    }
+    .slip::after {
+        position: static;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ===== Extra pages: Cart, Login, Not found ===== */
+.page {
+    padding: 64px var(--edge) 96px;
+    min-height: 60vh;
+}
+.page-inner {
+    max-width: 760px;
+}
+.page h1 {
+    font-family: var(--sans);
+    color: var(--ink);
+    margin: 0 0 28px;
+}
+.page-note {
+    font-family: var(--serif);
+    color: var(--muted);
+}
+.page-note a {
+    color: var(--cobalt);
+}
+.page .cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin: 24px 0;
+    font-family: var(--sans);
+}
+.page-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.page-actions .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.page-form {
+    display: grid;
+    gap: 16px;
+    max-width: 380px;
+}
+.page-form label {
+    display: grid;
+    gap: 6px;
+    font-family: var(--sans);
+    color: var(--ink);
+}
+.page-form input {
+    padding: 10px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    font: inherit;
+    background: var(--chalk);
+}
+.cart-foot .btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ===== Account links ===== */
+.nav-user {
+    font-family: var(--sans);
+    font-weight: 600;
+    color: var(--butter);
+}
+.auth-switch {
+    margin: 4px 0 0;
+    font: 16px var(--serif);
+    color: var(--muted);
+}
+.auth-switch a {
+    color: var(--cobalt);
+    font-weight: 600;
+}
+
+/* ===== Login pages ===== */
+.auth {
+    display: grid;
+    place-items: center;
+    padding: 56px var(--edge) 96px;
+    min-height: 70vh;
+    background: var(--butter);
+}
+.auth-card {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    width: min(900px, 100%);
+    background: var(--chalk);
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 var(--ink);
+}
+.auth-side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 420px;
+    padding: 32px;
+    background: var(--cobalt);
+    color: var(--chalk);
+}
+.auth-mark {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 900;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--butter);
+}
+.auth-quote {
+    margin: 0;
+    max-width: 14ch;
+    font: 700 28px/1.15 var(--sans);
+}
+.auth-spines {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 120px;
+    border-bottom: 4px solid var(--ink);
+}
+.auth-spines i {
+    flex: 1;
+    max-width: 34px;
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+}
+.auth-main {
+    padding: 40px clamp(24px, 4vw, 48px);
+}
+.auth-main h1 {
+    margin: 0 0 6px;
+    font: 800 34px/1.1 var(--sans);
+    color: var(--ink);
+}
+.auth-sub {
+    margin: 0 0 28px;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--muted);
+}
+.auth-form {
+    display: grid;
+    gap: 18px;
+}
+.auth-field {
+    display: grid;
+    gap: 6px;
+    font: 600 15px var(--sans);
+    color: var(--ink);
+}
+.auth-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: #fff;
+    font: 17px var(--serif);
+    color: var(--ink);
+}
+.auth-field input:focus {
+    outline: 3px solid var(--peri);
+    outline-offset: 1px;
+    border-color: var(--cobalt);
+}
+.auth-pw {
+    position: relative;
+}
+.auth-pw input {
+    padding-right: 70px;
+}
+.auth-pw button {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--cobalt);
+    font: 600 14px var(--sans);
+    cursor: pointer;
+}
+.auth-pw button:hover {
+    background: var(--butter);
+}
+.auth-submit {
+    width: 100%;
+    margin-top: 6px;
+    cursor: pointer;
+}
+.auth-msg {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 3px;
+    background: var(--butter);
+    font: 16px var(--serif);
+    color: var(--ink);
+}
+.auth-msg-error {
+    background: #ffe1e1;
+    color: #8f1d17;
+}
+@media (max-width: 720px) {
+    .auth-card {
+        grid-template-columns: 1fr;
+    }
+    .auth-side {
+        min-height: 0;
+        padding: 24px;
+    }
+    .auth-spines {
+        display: none;
+    }
+}
+
+/* ===== Admin page (shelf manager) ===== */
+.adm {
+    padding: 48px var(--edge) 96px;
+    background: var(--butter);
+}
+.adm-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.adm-head h1 {
+    margin: 0;
+    font: 800 clamp(32px, 5vw, 48px)/1.05 var(--sans);
+    color: var(--ink);
+}
+.adm-head p {
+    margin: 6px 0 0;
+    font: 18px var(--serif);
+    color: var(--muted);
+}
+.adm-who {
+    padding: 8px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--chalk);
+    font: 600 15px var(--sans);
+    color: var(--ink);
+}
+.adm-banner,
+.adm-msg {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    background: var(--chalk);
+    font: 17px var(--serif);
+    color: var(--ink);
+}
+.adm-banner {
+    background: var(--pink);
+}
+.adm-msg-error {
+    background: #ffe1e1;
+    color: #8f1d17;
+}
+.adm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.adm-stat {
+    display: grid;
+    gap: 2px;
+    padding: 18px 20px;
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    background: var(--cobalt);
+    color: var(--chalk);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+.adm-stat:nth-child(2) {
+    background: var(--ink);
+}
+.adm-stat:nth-child(3) {
+    background: var(--chalk);
+    color: var(--ink);
+}
+.adm-stat strong {
+    font: 800 30px/1.1 var(--sans);
+}
+.adm-stat span {
+    font: 16px var(--serif);
+    opacity: 0.85;
+}
+.adm-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+.adm-card {
+    padding: 24px;
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    background: var(--chalk);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.adm-card h2 {
+    margin: 0 0 16px;
+    font: 800 24px/1.1 var(--sans);
+    color: var(--ink);
+}
+.adm-form fieldset {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.adm-form fieldset:disabled {
+    opacity: 0.55;
+}
+.adm-form label {
+    display: grid;
+    gap: 6px;
+    font: 600 14px var(--sans);
+    color: var(--ink);
+}
+.adm-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.adm-form input,
+.adm-search {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: #fff;
+    font: 16px var(--serif);
+    color: var(--ink);
+}
+.adm-form input:focus,
+.adm-search:focus {
+    outline: 3px solid var(--peri);
+    outline-offset: 1px;
+    border-color: var(--cobalt);
+}
+.adm-preview {
+    width: 90px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+}
+.adm-form .btn {
+    cursor: pointer;
+}
+.adm-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.adm-toolbar h2 {
+    margin: 0;
+}
+.adm-search {
+    width: min(260px, 100%);
+}
+.adm-table-wrap {
+    overflow-x: auto;
+}
+.adm-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.adm-table th {
+    padding: 8px 10px;
+    border-bottom: 2px solid var(--ink);
+    text-align: left;
+    font: 700 14px var(--sans);
+    color: var(--muted);
+}
+.adm-table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(16, 20, 58, 0.2);
+    vertical-align: middle;
+    font: 16px var(--serif);
+    color: var(--ink);
+}
+.adm-book {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.adm-book img {
+    width: 40px;
+    height: 56px;
+    flex: none;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--butter);
+}
+.adm-book strong {
+    display: block;
+    font: 700 16px var(--sans);
+}
+.adm-book span {
+    font-size: 15px;
+    color: var(--muted);
+}
+.adm-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--peri);
+    font: 600 13px var(--sans);
+    white-space: nowrap;
+}
+.adm-remove {
+    padding: 6px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--pink);
+    font: 600 14px var(--sans);
+    color: var(--ink);
+    cursor: pointer;
+}
+.adm-remove:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--chalk);
+}
+.adm-remove:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.adm-empty {
+    text-align: center;
+    color: var(--muted);
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+@media (max-width: 900px) {
+    .adm-grid {
+        grid-template-columns: 1fr;
+    }
+    .adm-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.adm-who-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.adm-logout {
+    padding: 8px 18px;
+    border-color: var(--ink);
+    cursor: pointer;
+}
+
+/* ===== Admin login: a library index card on a blue ledger ===== */
+.idx {
+    display: grid;
+    place-items: center;
+    min-height: 74vh;
+    padding: 64px var(--edge) 96px;
+    background-color: var(--cobalt);
+    /* faint ledger grid */
+    background-image:
+        linear-gradient(rgba(242, 244, 238, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 244, 238, 0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+.idx-card {
+    position: relative;
+    width: min(520px, 100%);
+    padding: 44px 40px 84px 84px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    transform: rotate(-1.2deg);
+    background-color: #fbf1c4;
+    /* ruled lines every 40px, a red margin line, and a darker line under the heading area */
+    background-image:
+        linear-gradient(90deg, transparent 62px, #e0577d 62px, #e0577d 64px, transparent 64px),
+        repeating-linear-gradient(transparent 0, transparent 39px, rgba(43, 63, 209, 0.28) 39px, rgba(43, 63, 209, 0.28) 40px);
+    background-position: 0 0, 0 12px;
+    box-shadow: 10px 10px 0 var(--ink);
+}
+.idx-stamp {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    padding: 4px 14px;
+    border: 3px double var(--cobalt);
+    border-radius: 3px;
+    transform: rotate(8deg);
+    font: 700 15px var(--sans);
+    color: var(--cobalt);
+    opacity: 0.85;
+}
+.idx-call {
+    margin: 0 0 6px;
+    font: italic 15px var(--serif);
+    color: var(--muted);
+}
+.idx-card h1 {
+    max-width: 15ch;
+    margin: 0 0 10px;
+    font: 800 clamp(34px, 6vw, 46px)/1.02 var(--sans);
+    color: var(--ink);
+}
+.idx-sub {
+    margin: 0 0 12px;
+    font: italic 20px/40px var(--serif);
+    color: var(--muted);
+}
+.idx-form {
+    display: block;
+}
+.idx-row {
+    position: relative;
+    display: block;
+    margin-bottom: 14px;
+}
+.idx-row span:first-child {
+    display: block;
+    font: 600 14px/20px var(--sans);
+    color: var(--ink);
+}
+.idx-row input {
+    width: 100%;
+    padding: 6px 4px;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    font: italic 22px var(--serif);
+    color: var(--ink);
+}
+.idx-row input::placeholder {
+    color: rgba(74, 79, 122, 0.65);
+}
+.idx-row input:focus {
+    outline: none;
+    border-bottom-color: var(--cobalt);
+    background: rgba(154, 168, 255, 0.25);
+}
+.idx-row input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 40px #fbf1c4 inset;
+}
+.idx-show {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    padding: 2px 8px;
+    border: 0;
+    background: transparent;
+    font: 600 14px var(--sans);
+    color: var(--cobalt);
+    cursor: pointer;
+}
+.idx-submit {
+    margin-top: 10px;
+    cursor: pointer;
+}
+.idx-error {
+    margin: 14px 0 0;
+    font: italic 18px var(--serif);
+    color: #b3261e;
+}
+.idx-foot {
+    margin: 14px 0 0;
+    font: 17px var(--serif);
+}
+.idx-foot a {
+    color: var(--cobalt);
+}
+/* the punched hole at the bottom of the card */
+.idx-hole {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    width: 26px;
+    height: 26px;
+    margin-left: -13px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--cobalt);
+    box-shadow: inset 2px 2px 0 rgba(16, 20, 58, 0.5);
+}
+@media (max-width: 560px) {
+    .idx-card {
+        padding: 36px 22px 80px 56px;
+        transform: none;
+        background-image:
+            linear-gradient(90deg, transparent 38px, #e0577d 38px, #e0577d 40px, transparent 40px),
+            repeating-linear-gradient(transparent 0, transparent 39px, rgba(43, 63, 209, 0.28) 39px, rgba(43, 63, 209, 0.28) 40px);
+    }
+    .idx-stamp {
+        position: static;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+}
+/* ===== Menu icons ===== */
+.topbar nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.nav-icon {
+    flex: none;
+    width: 17px;
+    height: 17px;
+}
+
+/* ===== Payment pop-up ===== */
+.pay-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    background: rgba(16, 20, 58, 0.55);
+}
+.pay-pop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 45;
+    display: none;
+    width: min(540px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 28px;
+    overflow-y: auto;
+    background: var(--chalk);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 8px 8px 0 var(--cobalt);
+    transform: translate(-50%, -50%);
+}
+.pay-pop.open {
+    display: block;
+    animation: pay-pop-in 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+@keyframes pay-pop-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.9);
+    }
+}
+.pay-pop h3 {
+    margin: 0 40px 14px 0;
+    font-size: 26px;
+    line-height: 1.15;
+}
+.pay-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0 0 3px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--butter);
+    color: var(--ink);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+.pay-close:hover {
+    background: var(--pink);
+}
+
+/* what is being bought */
+.pay-items {
+    margin: 0 0 16px;
+    padding: 0 0 12px;
+    max-height: 120px;
+    overflow-y: auto;
+    list-style: none;
+    border-bottom: 1px dotted var(--ink);
+}
+.pay-items li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 16px;
+}
+
+/* the three payment choices */
+.pay-methods {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+}
+.pay-option {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+}
+.pay-option:hover {
+    background: var(--butter);
+}
+.pay-option.is-selected {
+    background: var(--butter);
+    box-shadow: 4px 4px 0 var(--cobalt);
+}
+/* The real radio button is hidden but still works with the keyboard. */
+.pay-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.pay-option:focus-within {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 2px;
+}
+.pay-logo {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 44px;
+    border: 1px solid rgba(16, 20, 58, 0.25);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+}
+.pay-logo img {
+    max-width: 52px;
+    max-height: 32px;
+    object-fit: contain;
+}
+.pay-fallback {
+    flex: none;
+}
+.pay-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+}
+.pay-text strong {
+    font-size: 18px;
+}
+.pay-text span {
+    color: var(--muted);
+    font-size: 15px;
+}
+.pay-check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+}
+.pay-option.is-selected .pay-check {
+    background: radial-gradient(var(--cobalt) 0 45%, #fff 50%);
+    border-color: var(--cobalt);
+}
+
+.pay-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+.pay-total strong {
+    font-size: 28px;
+}
+.pay-demo {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 15px;
+    font-style: italic;
+}
+.pay-submit {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* thank-you / empty states */
+.pay-done {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+}
+.pay-done h3 {
+    margin-right: 40px;
+}
+.pay-done p {
+    margin: 0 0 6px;
+}
+.pay-done-mark {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 6px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+/* the Checkout button in the cart panel and cart page */
+.cart-foot .btn-butter,
+.page-actions .btn-butter {
+    background: var(--butter);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    cursor: pointer;
+}
+.cart-foot .btn-butter:hover,
+.page-actions .btn-butter:hover {
+    background: var(--pink);
+}
+@media (max-width: 480px) {
+    .pay-pop {
+        padding: 22px 16px;
+    }
+    .pay-option {
+        grid-template-columns: 56px minmax(0, 1fr) 22px;
+        gap: 10px;
+    }
+    .pay-logo {
+        width: 56px;
+    }
+}
+/* ===== Payment pop-up, polished: a library payment slip ===== */
+.pay-pop {
+    padding: 30px 30px 26px;
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    box-shadow: 8px 8px 0 var(--green);
+}
+.pay-pop h3 {
+    margin: 0 44px 16px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px double var(--ink);
+    font: 900 28px/1.1 var(--display);
+    letter-spacing: -0.01em;
+}
+.pay-close {
+    border: 2px solid var(--brass);
+    border-radius: 4px;
+    background: var(--paper);
+}
+.pay-close:hover {
+    background: var(--brass-light);
+}
+.pay-items {
+    border-bottom: 2px dashed rgba(27, 42, 51, 0.45);
+}
+.pay-items li {
+    font: 400 16px/1.7 var(--type);
+}
+
+/* payment choices */
+.pay-option {
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--paper);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.pay-option:hover {
+    background: #fff;
+    transform: translateY(-1px);
+}
+.pay-option.is-selected {
+    background: #fff;
+    border-color: var(--green);
+    box-shadow: 4px 4px 0 var(--green);
+}
+.pay-logo {
+    border-radius: 4px;
+}
+.pay-text strong {
+    font: 700 18px var(--display);
+}
+.pay-text span {
+    font: 400 14px var(--type);
+}
+.pay-option.is-selected .pay-check {
+    background: radial-gradient(var(--green) 0 45%, #fff 50%);
+    border-color: var(--green);
+}
+
+/* card details: a small card with a brass chip */
+.pay-card {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    margin: 0 0 18px;
+    padding: 22px 20px 16px;
+    border: 2px solid var(--green-deep);
+    border-radius: 6px;
+    background: linear-gradient(150deg, var(--paper), #efe4c0);
+    box-shadow: 4px 4px 0 rgba(23, 50, 41, 0.35);
+}
+.pay-card::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    right: 18px;
+    width: 40px;
+    height: 30px;
+    border: 2px solid var(--green-deep);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    background:
+        linear-gradient(90deg, transparent 48%, rgba(23, 50, 41, 0.35) 48% 52%, transparent 52%),
+        linear-gradient(transparent 48%, rgba(23, 50, 41, 0.35) 48% 52%, transparent 52%),
+        linear-gradient(var(--brass-light), var(--brass));
+}
+.pay-field {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+.pay-field > span {
+    font: 400 14px var(--type);
+    color: var(--green);
+}
+.pay-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: #fffdf5;
+    color: var(--ink);
+    font: 400 18px var(--type);
+    letter-spacing: 0.04em;
+}
+.pay-field input::placeholder {
+    color: rgba(86, 102, 106, 0.6);
+    letter-spacing: 0;
+}
+.pay-field input:focus {
+    outline: 3px solid var(--brass);
+    outline-offset: 0;
+    border-color: var(--green-deep);
+    background: #fff;
+}
+.pay-field input[aria-invalid="true"] {
+    border-color: var(--stamp);
+    background: #fdecea;
+}
+.pay-error {
+    font: 400 14px var(--type);
+    color: var(--stamp);
+}
+.pay-card-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 14px;
+}
+.pay-secure {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font: italic 15px var(--serif);
+    color: var(--muted);
+}
+.pay-secure::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 12px;
+    border: 2px solid var(--green);
+    border-radius: 3px;
+    background: var(--sage);
+}
+
+/* total and pay button */
+.pay-total {
+    padding-top: 12px;
+    border-top: 3px double var(--ink);
+    font: 400 17px var(--type);
+}
+.pay-total strong {
+    font: 900 30px var(--display);
+}
+.pay-submit {
+    margin-top: 10px;
+    padding: 14px 22px;
+    border: 2px solid var(--walnut);
+    border-radius: 4px;
+    background: var(--green);
+    color: var(--card);
+    font: 400 18px var(--type);
+    box-shadow: 4px 4px 0 var(--walnut);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.pay-submit:hover {
+    background: var(--green-deep);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--walnut);
+}
+.pay-submit:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--walnut);
+}
+.pay-done-mark {
+    border-color: var(--stamp);
+    background: var(--paper);
+    color: var(--stamp);
+}
+@media (max-width: 480px) {
+    .pay-pop {
+        padding: 24px 16px 20px;
+    }
+    .pay-card-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== 'Add to cart' and 'Buy' side by side on each book card ===== */
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+.card-actions .add-btn {
+    margin-top: 0;
+}
+.buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: var(--pink);
+    color: var(--ink);
+    font: 400 15px var(--type, inherit);
+    cursor: pointer;
+}
+.buy-btn:hover {
+    background: var(--butter);
+}
+.buy-icon {
+    flex: none;
+}
+
+/* The price circle is only a label now (no longer a button) */
+.price {
+    cursor: default;
+    pointer-events: none;
+}
+.price:hover,
+.price:focus-visible {
+    background: rgba(251, 246, 230, 0.94);
+    color: var(--stamp);
+    transform: rotate(-9deg);
+}
+.price:hover .p-amt,
+.price:focus-visible .p-amt {
+    display: inline;
+}
